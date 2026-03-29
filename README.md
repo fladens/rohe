@@ -82,6 +82,30 @@ Early development. Rust plugin works. Agent loop works. LLM integration (Anthrop
 
 **Not ready for production use.**
 
+## Roadmap
+
+### Core Functionality
+- [ ] Configuration system (global `~/.rohe/config.toml` + project-local `rohe.toml`)
+- [ ] LLM integration (Anthropic API + AWS Bedrock)
+- [ ] Agent tool calling system
+  - [ ] Graph query tools (find dependencies, explore codebase)
+  - [ ] Test execution in Docker environments
+  - [ ] File read/write operations
+- [ ] Test-first workflow: agents propose tests before implementation
+- [ ] Permission system: agents request access to dependencies/packages
+- [ ] Comprehensive tests for graph building and incremental updates
+
+### Future Vision
+- [ ] VS Code extension with interactive graph visualization
+  - [ ] UML-style dependency graph view
+  - [ ] Visual agent creation and monitoring
+  - [ ] Real-time agent status (processing/blocked/done)
+  - [ ] Inline test approval workflow
+- [ ] Enhanced agent context awareness
+  - [ ] Package dependency suggestions from graph patterns
+  - [ ] Smart import recommendations based on similar files
+- [ ] WASM plugin system for community-contributed language support
+
 ## Philosophy
 
 - The spec is the truth. Agents implement exactly what is described.
