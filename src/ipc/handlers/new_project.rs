@@ -29,6 +29,7 @@ pub async fn handle(state: State, data: NewProjectData) -> Result<Response> {
 
     let project = Project::new(absolute.clone());
     let project_id = project.id.clone();
+    let project_path = project.path.clone();
     let project_id_clone = project.id.clone();
 
     let mut state_write = state.write().await;
@@ -40,7 +41,7 @@ pub async fn handle(state: State, data: NewProjectData) -> Result<Response> {
     }
 
     let state_clone = Arc::clone(&state);
-    Project::build_initial_graph(state_clone, project_id, absolute, language_plugin);
+    Project::build_initial_graph(state_clone, project_id, project_path, language_plugin);
 
     Ok(Response::ProjectCreated {
         id: project_id_clone,

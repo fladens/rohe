@@ -1,5 +1,15 @@
-pub async fn initial_message(language: String, file_content: String) -> String {
-    format!(
+use anyhow::Result;
+
+use crate::helpers::Config;
+
+pub async fn initial_message(
+    config: Config,
+    language: String,
+    file_content: String,
+) -> Result<String> {
+    let context = config.extract_context()?;
+
+    Ok(format!(
         r#"You are an expert {language} engineer working inside Rohe — an architecture-driven AI coding assistant.
 
         ## Your Role
@@ -23,6 +33,9 @@ pub async fn initial_message(language: String, file_content: String) -> String {
         ```{language}
         {file_content}
         ```
+        
+        ## Context
+        {context}
         "#
-    )
+    ))
 }

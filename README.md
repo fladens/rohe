@@ -85,7 +85,7 @@ Early development. Rust plugin works. Agent loop works. LLM integration (Anthrop
 ## Roadmap
 
 ### Core Functionality
-- [ ] Configuration system (global `~/.rohe/config.toml` + project-local `rohe.toml`)
+
 - [ ] LLM integration (Anthropic API + AWS Bedrock)
 - [ ] Agent tool calling system
   - [ ] Graph query tools (find dependencies, explore codebase)
@@ -96,6 +96,7 @@ Early development. Rust plugin works. Agent loop works. LLM integration (Anthrop
 - [ ] Comprehensive tests for graph building and incremental updates
 
 ### Future Vision
+
 - [ ] VS Code extension with interactive graph visualization
   - [ ] UML-style dependency graph view
   - [ ] Visual agent creation and monitoring

@@ -6,6 +6,8 @@ use regex::Regex;
 use serde::{Deserialize, Serialize};
 use tokio::sync::RwLock;
 
+use crate::helpers::config;
+
 use self::llm::Llm;
 
 pub mod context;
@@ -66,9 +68,11 @@ fn strip_thinking(response: &str) -> String {
 }
 
 impl Agent {
-    pub async fn new(file_path: PathBuf, language: String) -> Result<Agent> {
+    pub async fn new(project_path: PathBuf, file_path: PathBuf, language: String) -> Result<Agent> {
         let content = fs::read_to_string(file_path.clone())?;
-        let system = context::initial_message(language, content).await;
+        let config = config(project_path)?;
+        let llm = config.llm.clone();
+        let system = context::initial_message(config, language, content).await?;
 
         let new_agent = Agent {
             id: nanoid!(10),
@@ -79,10 +83,7 @@ impl Agent {
             file_path,
             status: AgentStatus::Processing,
             result: None,
-            llm: Llm::Anthropic {
-                api_key: "".to_string(),
-                model: "".to_string(),
-            },
+            llm,
         };
 
         Ok(new_agent)

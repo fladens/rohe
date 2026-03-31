@@ -16,7 +16,7 @@ pub async fn handle(state: State, data: NewAgentData) -> Result<Response> {
 
     let absolute = data.file.canonicalize()?;
 
-    let language = {
+    let (language, project_path) = {
         let state_read = state.read().await;
 
         let project_lock = state_read
@@ -28,10 +28,12 @@ pub async fn handle(state: State, data: NewAgentData) -> Result<Response> {
 
         project.wait_for_graph().await?;
 
-        project.graph.as_ref().unwrap().plugin.name().to_string()
+        let language = project.graph.as_ref().unwrap().plugin.name().to_string();
+
+        (language, project.path.clone())
     };
 
-    let agent = Agent::new(absolute, language).await?;
+    let agent = Agent::new(project_path, absolute, language).await?;
     let agent_id = agent.id.clone();
 
     // Clone what we need, then drop the lock immediately
