@@ -86,7 +86,6 @@ Early development. Rust plugin works. Agent loop works. LLM integration (Anthrop
 
 ### Core Functionality
 
-- [ ] LLM integration (Anthropic API + AWS Bedrock)
 - [ ] Agent tool calling system
   - [ ] Graph query tools (find dependencies, explore codebase)
   - [ ] Test execution in Docker environments

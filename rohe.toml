@@ -1,0 +1,9 @@
+[llm]
+provider = "AwsBedrock"
+
+[llm.AwsBedrock]
+model = "anthropic.claude-sonnet-4-5"
+profile = "preview"
+
+[plugin]
+name = "rust"

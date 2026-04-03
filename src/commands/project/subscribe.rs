@@ -4,7 +4,7 @@ use clap::Parser;
 
 #[derive(Parser)]
 pub struct Command {
-    #[clap(name = "PATH", default_value = ".")]
+    #[clap(name = "PROJECT_ID")]
     id: String,
 }
 

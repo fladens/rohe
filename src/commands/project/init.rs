@@ -9,9 +9,10 @@ use clap::Parser;
 
 #[derive(Parser)]
 pub struct Command {
+    language: String,
+
     #[clap(name = "PATH", default_value = ".")]
     path: PathBuf,
-    language: String,
 }
 
 impl Command {

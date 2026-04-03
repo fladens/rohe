@@ -43,7 +43,7 @@ pub struct Message {
     content: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 enum Role {
     User,
     Assistant,
